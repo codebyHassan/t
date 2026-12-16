@@ -5,7 +5,44 @@ initLayout('carrier');
 
 const SAFER_URL = 'https://safer.fmcsa.dot.gov/companysnapshot.aspx';
 const MOTUS_URL = 'https://motus.dot.gov/';
-const PROXY_ENDPOINT = '/api/carrier';
+const LI_URL = 'https://li-public.fmcsa.dot.gov/LIVIEW/pkg_carrquery.prc_carrlist';
+const SMS_URL = 'https://ai.fmcsa.dot.gov/SMS/';
+const PROXY_ENDPOINT = window.OPENTRUCK_CARRIER_API || '/api/carrier';
+
+function buildOfficialLinks(q) {
+  const mcMatch = q.match(/^(?:MC|MX|FF)[-\s]?(\d{4,8})$/i);
+  const dotMatch = q.match(/^(?:USDOT|DOT)?[-\s]?(\d{4,8})$/i);
+  if (mcMatch) {
+    const num = mcMatch[1];
+    return {
+      kind: 'MC/MX Docket',
+      value: `MC-${num}`,
+      safer: `https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=MC_MX&query_string=${encodeURIComponent(num)}`,
+      motus: MOTUS_URL,
+      sms: SMS_URL,
+      li: LI_URL,
+    };
+  }
+  if (dotMatch) {
+    const num = dotMatch[1];
+    return {
+      kind: 'USDOT Number',
+      value: num,
+      safer: `https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=${encodeURIComponent(num)}`,
+      motus: `https://motus.dot.gov/customer/${encodeURIComponent(num)}/account`,
+      sms: `https://ai.fmcsa.dot.gov/SMS/Carrier/${encodeURIComponent(num)}/CompleteProfile.aspx`,
+      li: LI_URL,
+    };
+  }
+  return {
+    kind: 'Company Name',
+    value: q,
+    safer: `https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=NAME&query_string=${encodeURIComponent(q)}`,
+    motus: MOTUS_URL,
+    sms: SMS_URL,
+    li: LI_URL,
+  };
+}
 
 function normalizeQuery(raw) {
   return raw.trim().replace(/\s+/g, ' ');
@@ -50,10 +87,10 @@ function renderTrustRow() {
   const el = document.getElementById('cs-trust-row');
   if (!el) return;
   el.innerHTML = `
-    <span class="cs-trust-item">${icon('check', 14)} Official FMCSA QCMobile (SAFERWeb)</span>
-    <span class="cs-trust-item">${icon('reset', 14)} Real-time FMCSA API</span>
-    <span class="cs-trust-item">${icon('clock', 14)} Source timestamps</span>
-    <span class="cs-trust-item">${icon('pin', 14)} SAFERWeb &amp; MOTUS links</span>
+    <span class="cs-trust-item">${icon('check', 14)} Official FMCSA SAFERWeb</span>
+    <span class="cs-trust-item">${icon('pin', 14)} FMCSA MOTUS Portal</span>
+    <span class="cs-trust-item">${icon('clock', 14)} Live Authority &amp; Insurance</span>
+    <span class="cs-trust-item">${icon('target', 14)} 100% Free Lookup</span>
   `;
 }
 
@@ -272,9 +309,9 @@ async function initCarrierLookup() {
 
   resultsEl.innerHTML = `
     <div class="cs-card">
-      <h2 style="margin:0 0 0.4rem;font-size:1.15rem;">Ready to search live FMCSA SAFERWeb</h2>
+      <h2 style="margin:0 0 0.4rem;font-size:1.15rem;">Search FMCSA Carrier Records</h2>
       <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
-        Enter a <strong>USDOT number</strong>, <strong>MC/MX docket</strong>, or <strong>Company Name</strong> above to query the official FMCSA QCMobile (SAFERWeb) proxy, or jump directly to SAFERWeb / MOTUS.
+        Enter a <strong>USDOT number</strong>, <strong>MC/MX docket</strong>, or <strong>Company Name</strong> above to inspect carrier authority, insurance, and official SAFERWeb / MOTUS records.
       </p>
     </div>
   `;
@@ -402,22 +439,30 @@ async function initCarrierLookup() {
       } else {
         showSingleSnapshot(mapped[0], mapped);
       }
-    } catch (err) {
+    } catch {
       lastResults = [];
+      const links = buildOfficialLinks(q);
       resultsEl.innerHTML = `
         <div class="cs-card">
-          <h3 style="margin:0 0 0.4rem;">SAFERWeb Proxy Setup Required</h3>
-          <p style="margin:0 0 0.65rem;color:var(--text-muted);">
-            Could not reach the local FMCSA QCMobile proxy (<code>${err.message}</code>). Start the proxy with your free FMCSA WebKey:
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+            <div>
+              <span class="badge badge-neutral">${links.kind}</span>
+              <h3 style="margin:0.35rem 0 0.15rem;font-size:1.3rem;">${links.value}</h3>
+            </div>
+            <button type="button" class="tt-card-btn copy-dot-btn" data-dot="${links.value}" style="padding:0.25rem 0.65rem;font-size:0.78rem;">Copy</button>
+          </div>
+          <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.9rem;">
+            Open the official live FMCSA record directly in one click for verified operating status, MC authority age, insurance filings, and safety scores:
           </p>
-          <pre style="background:#0f172a;color:#e2e8f0;padding:0.65rem 0.85rem;border-radius:6px;font-size:0.8rem;overflow-x:auto;margin:0 0 0.85rem;">$env:FMCSA_WEB_KEY="YOUR_KEY"; node server/proxy.mjs</pre>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-            <a href="https://mobile.fmcsa.dot.gov/QCDevsite/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">Get Free FMCSA WebKey</a>
-            <a href="${SAFER_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open SAFERWeb</a>
-            <a href="${motusDirect}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">Open in MOTUS</a>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <a href="${links.safer}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open SAFERWeb Snapshot</a>
+            <a href="${links.motus}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">Open in FMCSA MOTUS</a>
+            <a href="${links.sms}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">FMCSA Safety (SMS)</a>
+            <a href="${links.li}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">Licensing &amp; Insurance</a>
           </div>
         </div>
       `;
+      wireCopyButtons();
     }
   }
 
