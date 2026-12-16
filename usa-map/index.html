@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive USA Freight &amp; Time-Zone Map — OpenTruck Atlas</title>
+  <meta name="description" content="Explore all 50 US states, live time zones, major freight hubs, and interstate corridors with keyboard-accessible state details.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#2d3846">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTruck Atlas">
+  <meta property="og:title" content="Interactive USA Freight &amp; Time-Zone Map — OpenTruck Atlas">
+  <meta property="og:description" content="Explore all 50 US states, live time zones, major freight hubs, and interstate corridors with keyboard-accessible state details.">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://opentruckatlas.org/usa-map/">
+  <meta property="og:url" content="https://opentruckatlas.org/usa-map/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Interactive USA Freight &amp; Time-Zone Map \u2014 OpenTruck Atlas",
+  "url": "https://opentruckatlas.org/usa-map/",
+  "description": "Explore all 50 US states, live time zones, major freight hubs, and interstate corridors with keyboard-accessible state details."
+}
+  </script>
+</head>
+<body data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="hero-map-section">
+      <div class="container">
+        <div class="hero-header">
+          <h1 class="hero-title"><strong>Interactive USA Map</strong> <span class="hero-title-light">— freight hubs &amp; live time zones</span></h1>
+        </div>
+
+        <!-- Live Time-Zone Clocks -->
+        <div id="hero-clock-tiles" class="clock-tiles-grid" aria-label="Live US Time-Zone Clocks"></div>
+
+        <!-- Floating Studio Pill Toolbar -->
+        <div class="map-toolbar map-toolbar--pill" role="region" aria-label="Map controls">
+          <label for="map-search" class="sr-only">Search by state or major city</label>
+          <input id="map-search" type="search" placeholder="Search by state or major city">
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <label for="state-filter" class="sr-only">Filter by state or city</label>
+          <select id="state-filter" aria-label="Filter by state or city"></select>
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <label for="label-mode" class="sr-only">State label display</label>
+          <select id="label-mode" aria-label="State labels">
+            <option value="full">State names</option>
+            <option value="abbr">Shortform (CA)</option>
+            <option value="both">California / CA</option>
+            <option value="off">No labels</option>
+          </select>
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <label for="map-theme-select" class="sr-only">Map template</label>
+          <select id="map-theme-select" aria-label="Map template"></select>
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="seg-toggle" role="group" aria-label="Time format">
+            <button id="fmt-12h" type="button" class="seg-btn active" aria-pressed="true">12hr</button>
+            <button id="fmt-24h" type="button" class="seg-btn" aria-pressed="false">24hr</button>
+          </div>
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button id="toggle-corridors" type="button" class="toolbar-btn" aria-pressed="false">Corridors</button>
+          <button id="toggle-hubs" type="button" class="toolbar-btn" aria-pressed="true">Hubs</button>
+          <button id="share-map-btn" type="button" class="toolbar-btn">Share</button>
+        </div>
+
+        <div class="map-workspace">
+          <div class="usa-map-frame usa-map-frame--frameless">
+            <svg id="usa-map-svg" class="usa-svg" viewBox="0 0 975 610" role="img" aria-label="Interactive US state map"></svg>
+            <div id="map-legend" class="map-legend" aria-label="Map legend"></div>
+          </div>
+
+          <div class="detail-drawer-wrap">
+            <button id="toggle-detail-drawer" type="button" class="detail-drawer-handle" aria-expanded="true" aria-controls="state-detail-panel" title="Toggle state details">
+              <span id="drawer-chevron">▾</span> State &amp; Sub-Area Details
+            </button>
+            <aside id="state-detail-panel" class="state-detail-panel" aria-live="polite"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="corridors" class="section-pad" style="background:var(--bg-light);">
+      <div class="container">
+        <h2 class="display-heading" style="margin:0 0 0.75rem;font-size:1.7rem;">Major Interstate Freight Corridors</h2>
+        <div id="corridors-list" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <h2 class="display-heading" style="margin:0 0 0.75rem;font-size:1.7rem;">Keyboard-Accessible 50-State Directory</h2>
+        <div id="state-directory" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));gap:0.6rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../assets/js/modules/usa-map-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Time-Zone Appointment Converter — OpenTruck Atlas</title>
+  <meta name="description" content="Convert pickup and delivery appointment times across US IANA time zones with automatic Daylight Saving Time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#2d3846">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTruck Atlas">
+  <meta property="og:title" content="US Time-Zone Appointment Converter — OpenTruck Atlas">
+  <meta property="og:description" content="Convert pickup and delivery appointment times across US IANA time zones with automatic Daylight Saving Time.">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://opentruckatlas.org/tools/time-zone-converter.html">
+  <meta property="og:url" content="https://opentruckatlas.org/tools/time-zone-converter.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "US Time-Zone Appointment Converter \u2014 OpenTruck Atlas",
+  "url": "https://opentruckatlas.org/tools/time-zone-converter.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "description": "Convert pickup and delivery appointment times across US IANA time zones with automatic Daylight Saving Time."
+}
+  </script>
+</head>
+<body data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <a href="./index.html" style="color:var(--accent-cyan);text-decoration:none;font-size:0.86rem;font-weight:700;">← Back to All Tools</a>
+        <h1 style="margin-top:0.4rem;">US Time-Zone Appointment Converter</h1>
+        <p>Convert pickup and delivery appointment times across US IANA time zones (DST-aware).</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container" style="max-width:760px;">
+        <div class="panel">
+          <div style="margin-bottom:0.75rem;">
+            <label for="tz-datetime" class="field-label">Date &amp; Time</label>
+            <input id="tz-datetime" type="datetime-local" class="input-field">
+          </div>
+          <div class="grid-2" style="gap:0.75rem;margin-bottom:1rem;">
+            <div>
+              <label for="tz-from" class="field-label">From Zone</label>
+              <select id="tz-from" class="input-field"></select>
+            </div>
+            <div>
+              <label for="tz-to" class="field-label">To Zone</label>
+              <select id="tz-to" class="input-field"></select>
+            </div>
+          </div>
+          <div id="tz-output" class="disclaimer-box" style="background:#f8fafc;border-color:#cbd5e1;border-left-color:#9b6bc2;color:#0f172a;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../assets/js/modules/calculators.js"></script>
+</body>
+</html>

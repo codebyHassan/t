@@ -1,0 +1,246 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-12",
+  "lessons": [
+    {
+      "id": "start-here",
+      "path": "Start Here",
+      "title": "What is Trucking? Carrier vs Broker vs Shipper",
+      "objective": "Understand the four core roles in US freight and what a dispatcher actually does.",
+      "summary": "A shipper has freight to move, a carrier owns trucks and authority to haul it, a broker connects shippers and carriers, and a dispatcher coordinates loads, routes, and paperwork for the carrier.",
+      "keyTerms": ["Shipper", "Motor Carrier", "Freight Broker", "Dispatcher", "MC Authority"],
+      "visualExample": "Shipper (Factory) → Broker (Load Matchmaker) → Dispatcher (Finds/Plans Load) → Carrier Driver (Hauls Freight) → Receiver (Consignee).",
+      "sourceRef": "FMCSA Registration & Licensing Overview",
+      "quiz": [
+        {
+          "q": "Who actually owns or leases the trucks and holds operating authority to haul freight?",
+          "options": ["Freight Broker", "Motor Carrier", "Shipper"],
+          "answer": 1,
+          "explanation": "A Motor Carrier operates the trucks and drivers under its USDOT/MC authority."
+        },
+        {
+          "q": "What is the primary role of a truck dispatcher?",
+          "options": ["Issue federal safety ratings", "Book loads, coordinate schedules, and manage paperwork for a carrier", "Manufacture semi-trailers"],
+          "answer": 1,
+          "explanation": "Dispatchers find suitable loads, negotiate rates with brokers, and support drivers with routing and documents."
+        },
+        {
+          "q": "True or False: A freight broker typically owns the trucks that haul the freight.",
+          "options": ["True", "False"],
+          "answer": 1,
+          "explanation": "Brokers arrange transportation between shippers and carriers; asset-based carriers own the trucks."
+        }
+      ]
+    },
+    {
+      "id": "equipment-101",
+      "path": "Equipment 101",
+      "title": "Power Units vs Trailers & Common Freight Types",
+      "objective": "Distinguish power units from semi-trailers and match cargo to the right trailer.",
+      "summary": "Not every truck can pull every trailer. Class 8 tractors use a fifth-wheel to pull 53-ft dry vans, reefers, or flatbeds, while box trucks have an integrated cargo body and hotshot pickups pull gooseneck trailers.",
+      "keyTerms": ["Power Unit", "Fifth Wheel", "Kingpin", "Dry Van", "Reefer", "Flatbed"],
+      "visualExample": "Sleeper Tractor (fifth wheel) + 53' Reefer (kingpin) = Temperature-controlled OTR combination.",
+      "sourceRef": "OpenTruck Atlas Equipment Explorer",
+      "quiz": [
+        {
+          "q": "Which coupling connects a Class 8 tractor to a 53-ft semi-trailer?",
+          "options": ["Bumper ball", "Fifth-wheel & kingpin", "Pintle hook only"],
+          "answer": 1,
+          "explanation": "Class 8 tractors use a fifth-wheel plate that locks around the trailer's kingpin."
+        },
+        {
+          "q": "Which trailer is best suited for fresh produce or frozen food?",
+          "options": ["Dry Van", "Flatbed", "Reefer (Refrigerated)"],
+          "answer": 2,
+          "explanation": "Reefers have insulated walls and a temperature-control unit."
+        },
+        {
+          "q": "Why can't a standard straight box truck pull a 53-ft semi-trailer?",
+          "options": ["Its cargo box is built onto the frame with no fifth-wheel", "Box trucks are too fast", "Box trucks only run in Alaska"],
+          "answer": 0,
+          "explanation": "A straight truck has an integrated cargo body rather than a fifth-wheel tractor frame."
+        }
+      ]
+    },
+    {
+      "id": "load-basics",
+      "path": "Load Basics",
+      "title": "Reading Load Details: Weight, Dimensions & Appointments",
+      "objective": "Verify critical load specs before calling a broker so you never book an incompatible load.",
+      "summary": "Before pitching a truck, check origin/destination, commodity, weight (e.g., 42,000 lb), pallet count/dimensions, loading method (dock vs forklift), and pickup/delivery windows (FCFS vs strict appointment).",
+      "keyTerms": ["Commodity", "FCFS", "Appointment", "Tare Weight", "Payload"],
+      "visualExample": "Load check: 43,500 lb canned goods | 24 pallets | 53' Dry Van | Pickup 08:00–14:00 FCFS.",
+      "sourceRef": "Dispatch Fundamentals",
+      "quiz": [
+        {
+          "q": "What does FCFS mean at a shipper or receiver?",
+          "options": ["Full Cargo Freight Service", "First Come, First Served", "Federal Carrier Filing System"],
+          "answer": 1,
+          "explanation": "FCFS means trucks are loaded or unloaded in the order they arrive within a window."
+        },
+        {
+          "q": "Why must you check cargo weight before booking a reefer load?",
+          "options": ["Reefers are heavier than dry vans due to insulation and the cooling unit", "Reefers have no brakes", "Weight does not matter in trucking"],
+          "answer": 0,
+          "explanation": "Higher trailer tare weight leaves slightly less legal payload capacity under 80,000 lb GVW."
+        },
+        {
+          "q": "What should you confirm if a shipper has no loading dock?",
+          "options": ["Liftgate, ramp, or ground-level forklift availability", "Only the driver's favorite color", "Whether the trailer is painted blue"],
+          "answer": 0,
+          "explanation": "Dock-high trailers require a dock, ramp, or liftgate to load/unload."
+        }
+      ]
+    },
+    {
+      "id": "rate-and-miles",
+      "path": "Rate & Miles",
+      "title": "Linehaul, RPM, Deadhead & Accessorials",
+      "objective": "Calculate Rate Per Mile (RPM) accurately with and without deadhead miles.",
+      "summary": "Loaded RPM divides the total rate by loaded miles. All-mile RPM divides the rate by (loaded + deadhead miles), which shows your true revenue per mile driven.",
+      "keyTerms": ["RPM", "Deadhead", "Linehaul", "Detention", "Layover", "TONU"],
+      "visualExample": "$1,500 rate ÷ (500 loaded + 100 deadhead) = $2.50 all-mile RPM (vs $3.00 loaded RPM).",
+      "sourceRef": "OpenTruck Atlas RPM Calculator",
+      "quiz": [
+        {
+          "q": "A load pays $1,800 for 600 loaded miles and 0 deadhead. What is the RPM?",
+          "options": ["$2.50/mi", "$3.00/mi", "$3.50/mi"],
+          "answer": 1,
+          "explanation": "$1,800 ÷ 600 = $3.00 per mile."
+        },
+        {
+          "q": "What are deadhead miles?",
+          "options": ["Miles driven with an empty trailer to reach the pickup", "Miles driven on toll roads", "Miles driven at night"],
+          "answer": 0,
+          "explanation": "Deadhead is unpaid empty repositioning mileage."
+        },
+        {
+          "q": "What does TONU stand for?",
+          "options": ["Truck Ordered Not Used", "Total Overnight Net Unit", "Trailer On New Underpass"],
+          "answer": 0,
+          "explanation": "TONU is a fee paid when a load is cancelled after the truck was dispatched/arrived."
+        }
+      ]
+    },
+    {
+      "id": "dispatch-workflow",
+      "path": "Dispatch Workflow",
+      "title": "End-to-End Dispatch Cycle: Search to POD",
+      "objective": "Follow a clean, repeatable 7-step workflow for every load.",
+      "summary": "A complete dispatch cycle: (1) check truck availability/HOS, (2) find & evaluate load, (3) verify broker/carrier, (4) negotiate & confirm details, (5) receive signed Rate Confirmation, (6) track check-calls, (7) collect signed BOL/POD for billing.",
+      "keyTerms": ["Rate Confirmation", "Check-Call", "BOL", "POD", "HOS"],
+      "visualExample": "Available Truck → Load Eval → Broker Call → Rate Con → Transit Check-Calls → Signed POD → Invoice.",
+      "sourceRef": "Dispatch Operations Guide",
+      "quiz": [
+        {
+          "q": "Which document locks in the agreed rate, pickup/delivery times, and special instructions with a broker?",
+          "options": ["Rate Confirmation (Rate Con)", "Driver's License", "Fuel Receipt"],
+          "answer": 0,
+          "explanation": "The Rate Confirmation is the written contract for that specific load."
+        },
+        {
+          "q": "What document proves the receiver got the freight in good condition?",
+          "options": ["Signed Proof of Delivery (POD)", "W-9 Form", "Blank Map"],
+          "answer": 0,
+          "explanation": "A signed POD (usually the signed BOL at delivery) is required to invoice."
+        },
+        {
+          "q": "When should you verify a broker's authority and credit/reputation?",
+          "options": ["Before hauling the load", "Six months later", "Never"],
+          "answer": 0,
+          "explanation": "Always verify authority and terms before dispatching a truck."
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "path": "Documents",
+      "title": "Essential Trucking Documents: BOL, POD, W-9 & COI",
+      "objective": "Identify the purpose of core carrier packet and load documents.",
+      "summary": "Carriers onboard with brokers using a Carrier Packet (MC Authority letter, W-9, Certificate of Insurance, NOA if factored). Each load uses a Rate Con, Bill of Lading (BOL), and Proof of Delivery (POD).",
+      "keyTerms": ["BOL", "COI", "W-9", "NOA", "Carrier Packet"],
+      "visualExample": "Onboarding: Authority + W-9 + COI → Per Load: Rate Con + BOL + POD → Billing: Invoice.",
+      "sourceRef": "Broker-Carrier Onboarding Basics",
+      "quiz": [
+        {
+          "q": "Which document shows a carrier's active cargo and auto liability coverage?",
+          "options": ["Certificate of Insurance (COI)", "W-9", "IFTA Sticker"],
+          "answer": 0,
+          "explanation": "The COI lists policy limits, effective dates, and insurer details."
+        },
+        {
+          "q": "What is a Notice of Assignment (NOA) used for?",
+          "options": ["Telling a broker to pay a factoring company", "Reporting a speeding ticket", "Ordering a new trailer"],
+          "answer": 0,
+          "explanation": "An NOA directs payment to the carrier's factoring partner."
+        },
+        {
+          "q": "Which form provides the carrier's legal tax ID (EIN/SSN) to a broker?",
+          "options": ["IRS Form W-9", "POD", "DOT Medical Card"],
+          "answer": 0,
+          "explanation": "Form W-9 provides taxpayer identification for 1099 reporting."
+        }
+      ]
+    },
+    {
+      "id": "compliance-awareness",
+      "path": "Compliance Awareness",
+      "title": "USDOT vs MC Authority & Official SAFER Verification",
+      "objective": "Understand why you must verify carrier records on official FMCSA SAFER.",
+      "summary": "A USDOT number identifies a safety entity, while an MC/MX number grants for-hire interstate operating authority. Never assume a carrier is authorized from USDOT alone—always check FMCSA SAFER.",
+      "keyTerms": ["USDOT", "MC/MX", "SAFER", "Operating Status", "BOC-3"],
+      "visualExample": "Search USDOT/MC → Check Operating Status & Authority → Verify on safer.fmcsa.dot.gov.",
+      "sourceRef": "FMCSA SAFER FAQ",
+      "quiz": [
+        {
+          "q": "Does having a USDOT number automatically mean a carrier has active for-hire interstate authority?",
+          "options": ["Yes, always", "No, you must check operating authority status separately"],
+          "answer": 1,
+          "explanation": "USDOT registration and for-hire MC operating authority are distinct."
+        },
+        {
+          "q": "Where should you verify a carrier's official snapshot?",
+          "options": ["FMCSA SAFER Company Snapshot", "Social media comments", "Random blog posts"],
+          "answer": 0,
+          "explanation": "SAFER (safer.fmcsa.dot.gov) is the official public FMCSA snapshot."
+        },
+        {
+          "q": "How often does FMCSA state SAFER Company Snapshot inspection/crash counts update?",
+          "options": ["Every second", "Weekly (while company snapshot data updates daily)", "Once every 10 years"],
+          "answer": 1,
+          "explanation": "Per SAFER FAQ, company snapshot updates daily and inspection/crash counts update weekly."
+        }
+      ]
+    },
+    {
+      "id": "professional-communication",
+      "path": "Communication",
+      "title": "Broker Call Script, Check-Calls & Delay Notices",
+      "objective": "Communicate clearly and professionally with brokers and drivers.",
+      "summary": "Keep broker calls concise: state your lane, truck type, availability, and ask for load details (commodity, weight, appointments, rate). Proactively report delays before an appointment is missed.",
+      "keyTerms": ["Check-Call", "ETA", "Detention Notice", "Lumper"],
+      "visualExample": "Hi, calling on your Chicago → Atlanta 53' Dry Van load. We're empty at 09:00 in Joliet—can you share weight and target rate?",
+      "sourceRef": "Dispatcher Communication Templates",
+      "quiz": [
+        {
+          "q": "What should you do as soon as a driver knows they will miss a delivery appointment?",
+          "options": ["Wait until tomorrow", "Notify the broker immediately with an updated ETA", "Turn off the phone"],
+          "answer": 1,
+          "explanation": "Proactive communication lets the broker reschedule or notify the receiver."
+        },
+        {
+          "q": "Why should detention arrival/departure times be documented in writing?",
+          "options": ["Brokers require timestamps on the BOL/email to approve detention pay", "To decorate the truck", "It is not needed"],
+          "answer": 0,
+          "explanation": "Written in/out timestamps protect the carrier when requesting detention."
+        },
+        {
+          "q": "What key details should you have ready before calling a broker?",
+          "options": ["Truck location, empty time, trailer type/length, and target rate", "Driver's favorite food", "Color of the truck"],
+          "answer": 0,
+          "explanation": "Brokers want to know where your truck is, when it's empty, and what equipment it has."
+        }
+      ]
+    }
+  ]
+}

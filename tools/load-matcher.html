@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educational Load / Equipment Matcher — OpenTruck Atlas</title>
+  <meta name="description" content="Match cargo type, loading method, and weight to an educational US trailer shortlist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#2d3846">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTruck Atlas">
+  <meta property="og:title" content="Educational Load / Equipment Matcher — OpenTruck Atlas">
+  <meta property="og:description" content="Match cargo type, loading method, and weight to an educational US trailer shortlist.">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://opentruckatlas.org/tools/load-matcher.html">
+  <meta property="og:url" content="https://opentruckatlas.org/tools/load-matcher.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Educational Load / Equipment Matcher \u2014 OpenTruck Atlas",
+  "url": "https://opentruckatlas.org/tools/load-matcher.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "description": "Match cargo type, loading method, and weight to an educational US trailer shortlist."
+}
+  </script>
+</head>
+<body data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <a href="./index.html" style="color:var(--accent-cyan);text-decoration:none;font-size:0.86rem;font-weight:700;">← Back to All Tools</a>
+        <h1 style="margin-top:0.4rem;">Educational Load / Equipment Matcher</h1>
+        <p>Select cargo characteristics for an educational equipment shortlist (not a legal or safety certification).</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container" style="max-width:860px;">
+        <div class="panel">
+          <div class="grid-3" style="gap:0.75rem;margin-bottom:1rem;">
+            <div>
+              <label for="match-cargo" class="field-label">Cargo Type</label>
+              <select id="match-cargo" class="input-field">
+                <option value="pallets">Standard Palletized Dry Goods</option>
+                <option value="temp">Temperature-Controlled / Produce / Frozen</option>
+                <option value="lumber">Lumber / Steel / Building Materials</option>
+                <option value="tall">Tall Machinery (&gt; 8.5 ft cargo height)</option>
+                <option value="liquid">Bulk Liquid / Food-Grade or Chemical</option>
+                <option value="small">Expedited Small Pallets (&lt; 4,000 lb)</option>
+              </select>
+            </div>
+            <div>
+              <label for="match-loading" class="field-label">Loading Method</label>
+              <select id="match-loading" class="input-field">
+                <option value="dock">Standard 48" Loading Dock</option>
+                <option value="side">Side Forklift / Overhead Crane</option>
+                <option value="ground">Ground-Level (No Dock)</option>
+              </select>
+            </div>
+            <div>
+              <label for="match-weight" class="field-label">Approx. Weight (lb)</label>
+              <input id="match-weight" type="number" min="100" step="500" value="40000" class="input-field">
+            </div>
+          </div>
+          <div id="match-output" class="disclaimer-box" style="background:#f8fafc;border-color:#cbd5e1;border-left-color:#ef6c57;color:#0f172a;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../assets/js/modules/calculators.js"></script>
+</body>
+</html>

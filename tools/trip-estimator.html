@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Trip Duration Estimate — OpenTruck Atlas</title>
+  <meta name="description" content="Estimate driving duration and planned stop hours for US trucking routes (educational estimate only).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#2d3846">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTruck Atlas">
+  <meta property="og:title" content="Basic Trip Duration Estimate — OpenTruck Atlas">
+  <meta property="og:description" content="Estimate driving duration and planned stop hours for US trucking routes (educational estimate only).">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://opentruckatlas.org/tools/trip-estimator.html">
+  <meta property="og:url" content="https://opentruckatlas.org/tools/trip-estimator.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Basic Trip Duration Estimate \u2014 OpenTruck Atlas",
+  "url": "https://opentruckatlas.org/tools/trip-estimator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "description": "Estimate driving duration and planned stop hours for US trucking routes (educational estimate only)."
+}
+  </script>
+</head>
+<body data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <a href="./index.html" style="color:var(--accent-cyan);text-decoration:none;font-size:0.86rem;font-weight:700;">← Back to All Tools</a>
+        <h1 style="margin-top:0.4rem;">Basic Trip Duration Estimate</h1>
+        <p>Rough driving time estimate. <strong>Not HOS compliance advice</strong> — always plan 11-hr driving, 14-hr window, and 30-min breaks separately.</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container" style="max-width:760px;">
+        <div class="panel">
+          <div class="grid-3" style="gap:0.75rem;margin-bottom:1rem;">
+            <div>
+              <label for="trip-miles" class="field-label">Miles</label>
+              <input id="trip-miles" type="number" min="0" value="550" class="input-field">
+            </div>
+            <div>
+              <label for="trip-speed" class="field-label">Avg Speed (mph)</label>
+              <input id="trip-speed" type="number" min="1" max="75" value="55" class="input-field">
+            </div>
+            <div>
+              <label for="trip-stops" class="field-label">Planned Stops (hrs)</label>
+              <input id="trip-stops" type="number" min="0" step="0.5" value="1" class="input-field">
+            </div>
+          </div>
+          <div id="trip-output" class="disclaimer-box" style="background:#f8fafc;border-color:#cbd5e1;border-left-color:#f3be53;color:#0f172a;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../assets/js/modules/calculators.js"></script>
+</body>
+</html>

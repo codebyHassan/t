@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truck &amp; Trailer Types (2D Linked Guide) — OpenTruck Atlas</title>
+  <meta name="description" content="Interactive 2D linked guide to all 8 US truck power units and 19 trailer types. Click any pill to see 2D connection lines and full details below.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <style>
+    .tt-filter-bar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem; }
+    .tt-pill-filter { padding:0.45rem 0.95rem; border-radius:var(--radius-pill); border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-weight:700; font-size:0.84rem; cursor:pointer; }
+    .tt-pill-filter.active { background:var(--tz-pacific); color:#042429; border-color:transparent; }
+    html[data-theme="dark"] .tt-pill-filter { background:#1e293b; color:#e2e8f0; border-color:#475569; }
+    html[data-theme="dark"] .tt-pill-filter.active { background:var(--tz-pacific); color:#042429; }
+
+    .tt-board {
+      position: relative;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      color: #f8fafc;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .tt-lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tt-columns {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 120px 1.45fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .tt-columns { grid-template-columns: 1fr; }
+      .tt-lines-svg { display: none; }
+    }
+
+    .tt-col-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    .tt-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tt-node-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .tt-node-pill:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .tt-node-pill.is-selected {
+      background: var(--tz-pacific);
+      color: #042429;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.35);
+    }
+
+    .tt-node-pill.is-linked {
+      background: rgba(26, 188, 156, 0.24);
+      border-color: var(--tz-eastern);
+      color: #ffffff;
+    }
+
+    .tt-node-pill.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .tt-detail-stage {
+      margin-top: 1.5rem;
+    }
+
+    .tt-detail-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .tt-detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .tt-hero-pic-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    html[data-theme="dark"] .tt-hero-pic-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .tt-zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-pill);
+      padding: 0.28rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tt-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .tt-lightbox.open {
+      display: flex;
+    }
+
+    .tt-lightbox-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: var(--radius-lg);
+      max-width: 960px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    html[data-theme="dark"] .tt-lightbox-card {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+
+    /* 3D Flip-Flop Cards Grid */
+    .tt-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .tt-flip-card {
+      perspective: 1100px;
+      height: 315px;
+      cursor: pointer;
+    }
+
+    .tt-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .tt-flip-card.is-flipped .tt-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .tt-flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tt-flip-card.is-selected-card .tt-flip-face {
+      border-color: var(--tz-pacific);
+      box-shadow: 0 0 0 2px rgba(30, 161, 178, 0.25);
+    }
+
+    .tt-flip-back {
+      transform: rotateY(180deg);
+      background: #f8fafc;
+    }
+
+    html[data-theme="dark"] .tt-flip-face {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+
+    html[data-theme="dark"] .tt-flip-back {
+      background: #0f172a;
+    }
+
+    .tt-card-art {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      height: 148px;
+      padding: 0.65rem;
+      display: grid;
+      place-items: center;
+    }
+
+    html[data-theme="dark"] .tt-card-art {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .tt-card-btn {
+      padding: 0.26rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .tt-card-btn:hover {
+      background: #e2e8f0;
+    }
+
+    html[data-theme="dark"] .tt-card-btn {
+      background: #334155;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#2d3846">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTruck Atlas">
+  <meta property="og:title" content="Truck &amp; Trailer Types (2D Linked Guide) — OpenTruck Atlas">
+  <meta property="og:description" content="Interactive 2D linked guide to all 8 US truck power units and 19 trailer types. Click any pill to see 2D connection lines and full details below.">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://opentruckatlas.org/truck-types/">
+  <meta property="og:url" content="https://opentruckatlas.org/truck-types/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Truck &amp; Trailer Types (2D Linked Guide) \u2014 OpenTruck Atlas",
+  "url": "https://opentruckatlas.org/truck-types/",
+  "description": "Interactive 2D linked guide to all 8 US truck power units and 19 trailer types. Click any pill to see 2D connection lines and full details below.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 27,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Semi-Truck / Tractor (~22\u201325 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Box Truck (16\u201326 ft box)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Cargo Van (~10\u201312 ft cargo (18 ft overall))"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Sprinter Van (~12\u201316 ft cargo (22 ft overall))"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Hotshot Truck (~20\u201322 ft pickup)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Straight Truck (18\u201326 ft body (28\u201334 ft overall))"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Day Cab (~19\u201322 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Sleeper Cab (~23\u201326 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "Dry Van (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "name": "Reefer (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "name": "Flatbed (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "name": "Step Deck / Drop Deck (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "name": "Lowboy (40\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "name": "RGN (Removable Gooseneck) (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "name": "Conestoga (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "name": "Tanker (40\u201345 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "name": "Hopper Bottom (40\u201345 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "name": "Pneumatic Trailer (40\u201343 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "name": "End Dump / Side Dump (28\u201340 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "name": "Car Hauler (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "name": "Container Chassis (20 / 40 / 53 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "name": "Livestock Trailer (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "name": "Walking Floor Trailer (45\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 24,
+        "name": "Stretch / Extendable Trailer (48\u201380+ ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "name": "Double Drop Trailer (48\u201353 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "name": "Gooseneck Trailer (30\u201340 ft)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 27,
+        "name": "Double / B-Train Trailer (28+28 ft (~62 ft))"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Truck &amp; Trailer Types (2D Linked Explorer)</h1>
+        <p>Click any Truck Type or Trailer Type pill below — 2D connection lines highlight compatible pairings and display full details right underneath.</p>
+      </div>
+    </section>
+
+    <section class="section-pad" style="background:var(--bg-light);">
+      <div class="container">
+        <!-- Selected Item Details Shown At Top -->
+        <div id="tt-detail-stage" class="tt-detail-stage" style="margin-top:0;margin-bottom:1.5rem;" aria-live="polite"></div>
+
+        <!-- Category / Coupling Filters -->
+        <div class="tt-filter-bar" role="group" aria-label="Filter truck and trailer pills">
+          <button type="button" class="tt-pill-filter active" data-filter="all">All Types (27)</button>
+          <button type="button" class="tt-pill-filter" data-filter="truck">1. Truck Types (8)</button>
+          <button type="button" class="tt-pill-filter" data-filter="trailer">2. Trailer Types (19)</button>
+          <button type="button" class="tt-pill-filter" data-filter="fifth-wheel">Fifth-Wheel Linked</button>
+          <button type="button" class="tt-pill-filter" data-filter="integrated">Integrated / No Trailer</button>
+        </div>
+
+        <!-- 2D Linked Pill Board -->
+        <div id="tt-board" class="tt-board">
+          <svg id="tt-lines-svg" class="tt-lines-svg" aria-hidden="true"></svg>
+          <div class="tt-columns">
+            <div>
+              <h2 class="tt-col-title">1. Truck Types (Power Units)</h2>
+              <div id="tt-truck-pills" class="tt-pills-wrap"></div>
+            </div>
+            <div style="text-align:center;align-self:center;font-size:0.74rem;color:#94a3b8;font-weight:700;">
+              2D COUPLE<br>LINKS →
+            </div>
+            <div>
+              <h2 class="tt-col-title">2. Trailer Types</h2>
+              <div id="tt-trailer-pills" class="tt-pills-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Cards Grid (3D Flip-Flop Cards) -->
+        <div style="margin-top:2rem;">
+          <h2 class="display-heading" style="margin:0 0 0.35rem;font-size:1.55rem;">Power Units &amp; Trailers — Interactive Flip Cards</h2>
+          <p style="margin:0 0 1rem;font-size:0.9rem;color:var(--text-muted);">Click any card to flip between the clean 2D illustration and full technical specifications.</p>
+          <div id="tt-cards-grid" class="tt-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Full-Screen Picture Lightbox -->
+  <div id="tt-lightbox" class="tt-lightbox" role="dialog" aria-modal="true" aria-labelledby="tt-lb-title">
+    <div class="tt-lightbox-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+        <h2 id="tt-lb-title" class="display-heading" style="margin:0;font-size:1.65rem;"></h2>
+        <div style="display:flex;gap:0.45rem;">
+          <button id="tt-lb-prev" type="button" class="btn btn-outline-dark" style="padding:0.4rem 0.75rem;">Prev</button>
+          <button id="tt-lb-next" type="button" class="btn btn-outline-dark" style="padding:0.4rem 0.75rem;">Next</button>
+          <button id="tt-lb-close" type="button" class="btn btn-primary" style="padding:0.4rem 0.85rem;">Close</button>
+        </div>
+      </div>
+      <div id="tt-lb-stage" class="tt-lightbox-stage"></div>
+      <div id="tt-lb-info" style="font-size:0.95rem;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/modules/truck-types.js"></script>
+</body>
+</html>

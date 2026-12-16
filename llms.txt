@@ -1,0 +1,24 @@
+# OpenTruck Atlas
+
+> A free, open-source, visual-first educational and carrier research platform for US truck dispatchers, students, owner-operators, and beginners. Built by HA Tech Labs using plain HTML5, CSS3, and vanilla JavaScript ES modules.
+
+## Core Pages & Tools
+- [Home & Live US Time-Zone Map](https://opentruckatlas.org/): Interactive 50-state + DC USA map, 788 cities/sub-areas, 6 map templates, live IANA DST-aware clocks, and FAQs.
+- [Truck & Trailer Types (2D Linked Explorer)](https://opentruckatlas.org/truck-types/): 8 power units (Semi-Truck/Tractor, Box Truck, Cargo Van, Sprinter Van, Hotshot Truck, Straight Truck, Day Cab, Sleeper Cab) and 19 trailer types (Dry Van, Reefer, Flatbed, Step Deck, Lowboy, RGN, Conestoga, Tanker, Hopper Bottom, Pneumatic, End/Side Dump, Car Hauler, Container Chassis, Livestock, Walking Floor, Stretch/Extendable, Double Drop, Gooseneck, Double/B-Train) with 2D connection lines and 3D flip cards.
+- [Equipment Explorer & Combination Builder](https://opentruckatlas.org/equipment/): 7 Box Truck equipment items (Liftgate, Pallet Jack, Loading Ramp, Dolly/Hand Truck, E-Track & Straps, Load Bars, Moving Blankets) and 10 Semi-Truck equipment items (Load Locks, Flatbed Straps, Chains & Binders, Tarps, Dunnage, Reefer Unit, Edge Protectors, Sliding Tandems, Coil Racks & Pipe Stakes, Converter Dolly) with 2D attachment guides and interactive Combination Builder.
+- [Interactive USA Freight & Time-Zone Map](https://opentruckatlas.org/usa-map/): Full-screen zoomable USA map with Interstate freight corridors (I-5, I-10, I-35, I-40, I-70, I-75, I-80, I-90, I-95) and keyboard-accessible 50-state directory.
+- [Carrier Quick Snapshot (Live FMCSA Open Data)](https://opentruckatlas.org/carrier-lookup/): Live search by USDOT, MC/MX docket, or company name across FMCSA Company Census (`az4n-8mr2`), L&I Authority/Insurance (`6eyk-hxee`), and SMS Inspections (`fx4q-ay7w`), with direct links to official SAFERWeb and FMCSA MOTUS.
+- [Dispatch Academy](https://opentruckatlas.org/academy/): 8 beginner lessons covering carrier vs. broker vs. shipper, equipment, load basics, RPM math, dispatch workflow, documents (BOL, POD, W-9, COI), compliance, and broker communication with quizzes.
+- [Tools Hub](https://opentruckatlas.org/tools/):
+  - [RPM & All-Mile RPM Calculator](https://opentruckatlas.org/tools/rpm-calculator.html)
+  - [Deadhead Miles Calculator](https://opentruckatlas.org/tools/deadhead-calculator.html)
+  - [Basic Trip Duration Estimate](https://opentruckatlas.org/tools/trip-estimator.html)
+  - [US Time-Zone Appointment Converter](https://opentruckatlas.org/tools/time-zone-converter.html)
+  - [Load / Equipment Matcher](https://opentruckatlas.org/tools/load-matcher.html)
+- [Trucking & Dispatch Glossary](https://opentruckatlas.org/glossary/): Plain-English definitions for BOL, POD, RPM, TONU, FCFS, HOS, Fifth Wheel, Kingpin, and SAFER.
+- [Resources & Data Sources](https://opentruckatlas.org/resources/)
+- [About, MIT License & Disclaimer](https://opentruckatlas.org/about/)
+
+## Data Freshness & Disclaimers
+- Educational reference only — not a load board, broker, legal authority, or safety certification.
+- FMCSA Company Census and L&I datasets on `data.transportation.gov` update daily (~24h lag, not real-time). Always verify live authority and insurance on official FMCSA SAFERWeb (`https://safer.fmcsa.dot.gov/companysnapshot.aspx`) or MOTUS (`https://motus.dot.gov/`).

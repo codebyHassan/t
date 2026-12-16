@@ -1,0 +1,14 @@
+{
+  "name": "opentruck-atlas-build-scripts",
+  "private": true,
+  "type": "module",
+  "description": "One-time build tooling that generates map JSON for the static site. Not loaded by the website.",
+  "scripts": {
+    "build:map": "node build-map-data.mjs"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
+  }
+}

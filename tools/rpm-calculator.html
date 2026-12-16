@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPM &amp; All-Mile RPM Calculator — OpenTruck Atlas</title>
+  <meta name="description" content="Calculate Loaded RPM and All-Mile RPM (including deadhead miles) for US trucking loads.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#2d3846">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTruck Atlas">
+  <meta property="og:title" content="RPM &amp; All-Mile RPM Calculator — OpenTruck Atlas">
+  <meta property="og:description" content="Calculate Loaded RPM and All-Mile RPM (including deadhead miles) for US trucking loads.">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://opentruckatlas.org/tools/rpm-calculator.html">
+  <meta property="og:url" content="https://opentruckatlas.org/tools/rpm-calculator.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RPM &amp; All-Mile RPM Calculator \u2014 OpenTruck Atlas",
+  "url": "https://opentruckatlas.org/tools/rpm-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "description": "Calculate Loaded RPM and All-Mile RPM (including deadhead miles) for US trucking loads."
+}
+  </script>
+</head>
+<body data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <a href="./index.html" style="color:var(--accent-cyan);text-decoration:none;font-size:0.86rem;font-weight:700;">← Back to All Tools</a>
+        <h1 style="margin-top:0.4rem;">RPM &amp; All-Mile RPM Calculator</h1>
+        <p>Compare Loaded RPM (excludes deadhead) against true All-Mile RPM (includes empty repositioning miles).</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container" style="max-width:760px;">
+        <div class="panel">
+          <div class="grid-3" style="gap:0.75rem;margin-bottom:1rem;">
+            <div>
+              <label for="rpm-rate" class="field-label">Gross Rate ($)</label>
+              <input id="rpm-rate" type="number" min="0" step="0.01" value="1800" class="input-field">
+            </div>
+            <div>
+              <label for="rpm-loaded" class="field-label">Loaded Miles</label>
+              <input id="rpm-loaded" type="number" min="0" step="1" value="600" class="input-field">
+            </div>
+            <div>
+              <label for="rpm-deadhead" class="field-label">Deadhead Miles</label>
+              <input id="rpm-deadhead" type="number" min="0" step="1" value="120" class="input-field">
+            </div>
+          </div>
+          <div id="rpm-output" class="disclaimer-box" style="background:#f0fdfa;border-color:#99f6e4;border-left-color:#1abc9c;color:#0f172a;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../assets/js/modules/calculators.js"></script>
+</body>
+</html>

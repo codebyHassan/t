@@ -1,0 +1,123 @@
+{
+  "version": "1.1.0",
+  "updated": "2026-12-12",
+  "trucks": [
+    {
+      "id": "semi-tractor",
+      "num": 1,
+      "name": "Semi-Truck / Tractor",
+      "category": "truck",
+      "coupling": "Fifth-Wheel",
+      "length": "~22–25 ft",
+      "lengthFt": 24,
+      "description": "Separate trailer pull karta hai. Dry van, reefer, flatbed waghera ke saath use hota hai.",
+      "cargo": "All standard & specialized semi-trailers (OTR & regional freight)",
+      "linksTo": ["dry-van", "reefer", "flatbed", "step-deck", "lowboy", "rgn", "conestoga", "tanker", "hopper-bottom", "pneumatic", "end-dump", "car-hauler", "container-chassis", "livestock", "walking-floor", "stretch-extendable", "double-drop", "double-b-train"]
+    },
+    {
+      "id": "box-truck",
+      "num": 2,
+      "name": "Box Truck",
+      "category": "truck",
+      "coupling": "Integrated Body",
+      "length": "16–26 ft box",
+      "lengthFt": 26,
+      "description": "Cargo box truck ke saath permanently attached hota hai; separate trailer nahi hota.",
+      "cargo": "Final-mile, LTL pallets, furniture, appliances, local deliveries",
+      "linksTo": []
+    },
+    {
+      "id": "cargo-van",
+      "num": 3,
+      "name": "Cargo Van",
+      "category": "truck",
+      "coupling": "Integrated Body",
+      "length": "~10–12 ft cargo (18 ft overall)",
+      "lengthFt": 18,
+      "description": "Small freight aur expedited deliveries ke liye.",
+      "cargo": "Small pallets, parcels, medical & expedited auto parts",
+      "linksTo": []
+    },
+    {
+      "id": "sprinter-van",
+      "num": 4,
+      "name": "Sprinter Van",
+      "category": "truck",
+      "coupling": "Integrated Body",
+      "length": "~12–16 ft cargo (22 ft overall)",
+      "lengthFt": 22,
+      "description": "High-roof van, light cargo aur urgent shipments ke liye.",
+      "cargo": "Tall light pallets, urgent expedited freight, e-commerce",
+      "linksTo": []
+    },
+    {
+      "id": "hotshot-truck",
+      "num": 5,
+      "name": "Hotshot Truck",
+      "category": "truck",
+      "coupling": "Gooseneck / Fifth-Wheel",
+      "length": "~20–22 ft pickup",
+      "lengthFt": 21,
+      "description": "Heavy-duty pickup truck, usually gooseneck trailer ke saath.",
+      "cargo": "Time-sensitive partial freight, machinery, vehicles, construction",
+      "linksTo": ["gooseneck", "car-hauler", "flatbed"]
+    },
+    {
+      "id": "straight-truck",
+      "num": 6,
+      "name": "Straight Truck",
+      "category": "truck",
+      "coupling": "Integrated Body",
+      "length": "18–26 ft body (28–34 ft overall)",
+      "lengthFt": 28,
+      "description": "Cab aur cargo body same chassis par hoti hain.",
+      "cargo": "Stake bed, dump body, reefer box, regional palletized freight",
+      "linksTo": []
+    },
+    {
+      "id": "day-cab",
+      "num": 7,
+      "name": "Day Cab",
+      "category": "truck",
+      "coupling": "Fifth-Wheel",
+      "length": "~19–22 ft",
+      "lengthFt": 20,
+      "description": "Semi-truck tractor without sleeper; local aur regional routes mein common.",
+      "cargo": "Port drayage, LTL linehaul, regional dry van, flatbed, tanker",
+      "linksTo": ["dry-van", "reefer", "flatbed", "step-deck", "conestoga", "tanker", "end-dump", "container-chassis", "double-b-train"]
+    },
+    {
+      "id": "sleeper-cab",
+      "num": 8,
+      "name": "Sleeper Cab",
+      "category": "truck",
+      "coupling": "Fifth-Wheel",
+      "length": "~23–26 ft",
+      "lengthFt": 25,
+      "description": "Semi-truck tractor with sleeping compartment; long-haul routes ke liye.",
+      "cargo": "Long-haul OTR dry van, reefer, flatbed, step deck, heavy haul",
+      "linksTo": ["dry-van", "reefer", "flatbed", "step-deck", "lowboy", "rgn", "conestoga", "tanker", "hopper-bottom", "pneumatic", "car-hauler", "livestock", "walking-floor", "stretch-extendable", "double-drop"]
+    }
+  ],
+  "trailers": [
+    { "id": "dry-van", "num": 1, "name": "Dry Van", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–53 ft", "lengthFt": 53, "description": "Enclosed trailer; general freight. Usually 48 or 53 ft.", "cargo": "Palletized retail, boxed goods, consumer products" },
+    { "id": "reefer", "num": 2, "name": "Reefer", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–53 ft", "lengthFt": 53, "description": "Refrigerated trailer; frozen food, produce, temperature-sensitive freight.", "cargo": "Produce, frozen food, dairy, pharmaceuticals" },
+    { "id": "flatbed", "num": 3, "name": "Flatbed", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–53 ft", "lengthFt": 53, "description": "Open trailer; steel, lumber, construction materials.", "cargo": "Steel coils, lumber, pipe, building materials" },
+    { "id": "step-deck", "num": 4, "name": "Step Deck / Drop Deck", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–53 ft", "lengthFt": 53, "description": "Do different heights ke decks; taller cargo ke liye.", "cargo": "Tall machinery, agricultural equipment, oversize crates" },
+    { "id": "lowboy", "num": 5, "name": "Lowboy", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "40–53 ft", "lengthFt": 48, "description": "Low-height trailer; heavy machinery aur construction equipment.", "cargo": "Excavators, bulldozers, heavy industrial equipment" },
+    { "id": "rgn", "num": 6, "name": "RGN (Removable Gooseneck)", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–53 ft", "lengthFt": 50, "description": "Heavy equipment ko trailer par drive ya load karne mein madad deta hai.", "cargo": "Self-propelled heavy construction & mining equipment" },
+    { "id": "conestoga", "num": 7, "name": "Conestoga", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–53 ft", "lengthFt": 53, "description": "Sliding tarp/cover wala trailer; cargo weather se protected rehta hai.", "cargo": "Weather-sensitive steel, machinery, aerospace parts" },
+    { "id": "tanker", "num": 8, "name": "Tanker", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "40–45 ft", "lengthFt": 43, "description": "Liquid cargo, fuel ya approved chemicals ke liye.", "cargo": "Fuel, food-grade milk/juice, liquid chemicals" },
+    { "id": "hopper-bottom", "num": 9, "name": "Hopper Bottom", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "40–45 ft", "lengthFt": 42, "description": "Grain aur bulk agricultural materials.", "cargo": "Corn, wheat, soybeans, feed, fertilizer" },
+    { "id": "pneumatic", "num": 10, "name": "Pneumatic Trailer", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "40–43 ft", "lengthFt": 42, "description": "Cement, powder aur other dry-bulk materials.", "cargo": "Cement, fly ash, lime, plastic pellets, flour" },
+    { "id": "end-dump", "num": 11, "name": "End Dump / Side Dump", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "28–40 ft", "lengthFt": 36, "description": "Sand, gravel aur construction materials.", "cargo": "Sand, gravel, aggregate, demolition debris" },
+    { "id": "car-hauler", "num": 12, "name": "Car Hauler", "category": "trailer", "coupling": "Fifth-Wheel / Stinger", "length": "48–53 ft", "lengthFt": 53, "description": "Cars aur other vehicles transport karne ke liye.", "cargo": "Sedans, SUVs, pickup trucks, dealership inventory" },
+    { "id": "container-chassis", "num": 13, "name": "Container Chassis", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "20 / 40 / 53 ft", "lengthFt": 40, "description": "Shipping containers ko ports aur rail yards se transport karta hai.", "cargo": "20 ft, 40 ft, and 53 ft intermodal shipping containers" },
+    { "id": "livestock", "num": 14, "name": "Livestock Trailer", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–53 ft", "lengthFt": 53, "description": "Cattle aur other livestock transport ke liye.", "cargo": "Cattle, hogs, sheep, horses" },
+    { "id": "walking-floor", "num": 15, "name": "Walking Floor Trailer", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "45–53 ft", "lengthFt": 48, "description": "Waste, wood chips aur bulk cargo unload karne ke liye.", "cargo": "Wood chips, mulch, recyclables, bulk waste" },
+    { "id": "stretch-extendable", "num": 16, "name": "Stretch / Extendable Trailer", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–80+ ft", "lengthFt": 72, "description": "Long pipes, beams aur oversized cargo ke liye.", "cargo": "Bridge beams, wind turbine blades, long steel pipes" },
+    { "id": "double-drop", "num": 17, "name": "Double Drop Trailer", "category": "trailer", "coupling": "Fifth-Wheel (Kingpin)", "length": "48–53 ft", "lengthFt": 53, "description": "Extra-tall machinery aur equipment ke liye low center deck.", "cargo": "Extra-tall industrial machinery & transformers" },
+    { "id": "gooseneck", "num": 18, "name": "Gooseneck Trailer", "category": "trailer", "coupling": "Gooseneck Ball", "length": "30–40 ft", "lengthFt": 38, "description": "Pickup/hotshot truck ke saath commonly use hota hai.", "cargo": "Hotshot pallets, skid steers, vehicles, lumber" },
+    { "id": "double-b-train", "num": 19, "name": "Double / B-Train Trailer", "category": "trailer", "coupling": "Fifth-Wheel + Converter/B-Train", "length": "28+28 ft (~62 ft)", "lengthFt": 62, "description": "Do linked trailers high-capacity LTL aur bulk freight ke liye.", "cargo": "LTL pup freight, bulk grain/aggregate (where permitted)" }
+  ]
+}

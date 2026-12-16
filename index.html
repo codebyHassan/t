@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenTruck Atlas — Visual US Trucking, Dispatch &amp; Time-Zone Guide</title>
+  <meta name="description" content="Free, open-source educational platform for US truck dispatchers and beginners: interactive USA freight &amp; time-zone map, equipment combination builder, carrier lookup, and dispatch academy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+  <meta name="theme-color" content="#2d3846">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTruck Atlas">
+  <meta property="og:title" content="OpenTruck Atlas — Visual US Trucking, Dispatch &amp; Time-Zone Guide">
+  <meta property="og:description" content="Free, open-source educational platform for US truck dispatchers and beginners: interactive USA freight &amp; time-zone map, equipment combination builder, carrier lookup, and dispatch academy.">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://opentruckatlas.org/">
+  <meta property="og:url" content="https://opentruckatlas.org/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "OpenTruck Atlas",
+  "url": "https://opentruckatlas.org/",
+  "description": "Free, open-source educational platform for US truck dispatchers and beginners: interactive USA freight &amp; time-zone map, equipment combination builder, carrier lookup, and dispatch academy.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "HA Tech Labs"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is OpenTruck Atlas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenTruck Atlas is a free, open-source educational platform for new US truck dispatchers, students, and owner-operators."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can every truck pull every trailer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Class 8 tractors use a fifth-wheel to pull semi-trailers, straight box trucks have an integrated cargo body, and hotshot pickups use a gooseneck or pintle hitch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do US time zones and DST work on OpenTruck Atlas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All clocks use browser IANA time zones via Intl.DateTimeFormat so Daylight Saving Time transitions are handled automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Loaded RPM and All-Mile RPM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Loaded RPM divides the rate by loaded miles only, whereas All-Mile RPM divides the rate by loaded plus deadhead miles."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-base="./">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- 1. HERO: LIVE CLOCKS + INTERACTIVE USA MAP -->
+    <section class="hero-map-section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-header">
+          <h1 id="hero-title" class="hero-title"><strong>OpenTruck Atlas</strong> <span class="hero-title-light">— US trucking &amp; time zones made easy</span></h1>
+        </div>
+
+        <!-- Live Time-Zone Clocks -->
+        <div id="hero-clock-tiles" class="clock-tiles-grid" aria-label="Live US Time-Zone Clocks"></div>
+
+        <!-- Floating Studio Pill Toolbar -->
+        <div class="map-toolbar map-toolbar--pill" role="region" aria-label="Map controls">
+          <label for="map-search" class="sr-only">Search by state or major city</label>
+          <input id="map-search" type="search" placeholder="Search by state or major city">
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <label for="state-filter" class="sr-only">Filter by state or city</label>
+          <select id="state-filter" aria-label="Filter by state or city"></select>
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <label for="label-mode" class="sr-only">State label display</label>
+          <select id="label-mode" aria-label="State labels">
+            <option value="full">State names</option>
+            <option value="abbr">Shortform (CA)</option>
+            <option value="both">California / CA</option>
+            <option value="off">No labels</option>
+          </select>
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <label for="map-theme-select" class="sr-only">Map template</label>
+          <select id="map-theme-select" aria-label="Map template"></select>
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <div class="seg-toggle" role="group" aria-label="Time format">
+            <button id="fmt-12h" type="button" class="seg-btn active" aria-pressed="true">12hr</button>
+            <button id="fmt-24h" type="button" class="seg-btn" aria-pressed="false">24hr</button>
+          </div>
+
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button id="toggle-corridors" type="button" class="toolbar-btn" aria-pressed="false">Corridors</button>
+          <button id="toggle-hubs" type="button" class="toolbar-btn" aria-pressed="true">Hubs</button>
+          <button id="share-map-btn" type="button" class="toolbar-btn">Share</button>
+        </div>
+
+        <!-- Interactive USA Map (Frameless Studio Canvas) -->
+        <div class="map-workspace">
+          <div class="usa-map-frame usa-map-frame--frameless">
+            <svg id="usa-map-svg" class="usa-svg" viewBox="0 0 975 610" role="img" aria-label="Interactive map of the United States colored by time zone"></svg>
+            <div id="map-legend" class="map-legend" aria-label="Map legend"></div>
+          </div>
+
+          <!-- Collapsible State Detail Drawer -->
+          <div class="detail-drawer-wrap">
+            <button id="toggle-detail-drawer" type="button" class="detail-drawer-handle" aria-expanded="true" aria-controls="state-detail-panel" title="Toggle state details">
+              <span id="drawer-chevron">▾</span> State &amp; Sub-Area Details
+            </button>
+            <aside id="state-detail-panel" class="state-detail-panel" aria-live="polite">
+              <p>Select any US state on the map to inspect its local time, time-zone rules, major freight hubs, and interstate corridors.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SPOTLIGHT BANNER -->
+    <section class="spotlight-section" aria-labelledby="spotlight-heading">
+      <div class="container spotlight-grid">
+        <div>
+          <div class="eyebrow">What This Is All About</div>
+          <h2 id="spotlight-heading" class="spotlight-title">OPENTRUCK ATLAS</h2>
+          <p style="color:#cbd5e1;margin:0 0 1.25rem;max-width:520px;">
+            Built for new dispatchers, owner-operators, and students. Visually pair power units with compatible trailers, calculate true all-mile RPM, and verify carriers with official FMCSA SAFER links — completely free and open source.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="./equipment/index.html#builder" class="btn btn-primary">Open Combination Builder</a>
+            <a href="./academy/index.html" class="btn btn-secondary">Start Dispatch Academy</a>
+          </div>
+        </div>
+
+        <div class="spotlight-preview-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <span class="badge badge-ok">Compatible Combination</span>
+            <span style="font-size:0.78rem;color:#94a3b8;">Fifth-Wheel + 2" Kingpin</span>
+          </div>
+          <svg class="rig-moving" viewBox="0 0 460 134" role="img" aria-label="Sleeper Tractor coupled to a 53-foot Dry Van trailer driving on highway">
+            <!-- Moving Highway Road -->
+            <rect x="0" y="118" width="460" height="14" rx="2" fill="#1e293b"/>
+            <line class="road-dashes" x1="0" y1="125" x2="460" y2="125" stroke="#f3be53" stroke-width="2" stroke-dasharray="18 18"/>
+            <g class="rig-body-bounce">
+              <!-- Sleeper Tractor (facing left, realistic flat-vector) -->
+              <path d="M52,32 Q74,24 94,28 L94,40 L52,40 Z" fill="#d1d5db"/>
+              <rect x="44" y="36" width="54" height="58" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2"/>
+              <path d="M20,56 L44,50 L44,94 L20,94 Q16,94 16,84 L16,66 Q16,58 20,56 Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.2"/>
+              <polygon points="28,50 42,46 42,64 26,64" fill="#9cc3d5" stroke="#334155" stroke-width="1.2"/>
+              <rect x="48" y="46" width="16" height="16" rx="2" fill="#9cc3d5" stroke="#334155" stroke-width="1.2"/>
+              <rect x="42" y="46" width="4" height="13" rx="1" fill="#1f2937"/>
+              <rect x="15" y="84" width="6" height="8" rx="1.5" fill="#1f2937"/>
+              <rect x="20" y="92" width="145" height="9" rx="2" fill="#4b5563"/>
+              <rect x="64" y="96" width="30" height="10" rx="3" fill="#9ca3af"/>
+              <!-- Coupling Point Highlight -->
+              <circle cx="136" cy="90" r="6" fill="#f3be53" stroke="#0f172a" stroke-width="1.5"/>
+              <!-- 53ft Dry Van Semi-Trailer -->
+              <rect x="116" y="24" width="320" height="64" rx="2" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.4"/>
+              <rect x="116" y="84" width="320" height="4" fill="#9ca3af"/>
+              <rect x="122" y="88" width="310" height="5" fill="#374151"/>
+              <circle cx="426" cy="96" r="2.2" fill="#dc2626"/>
+              <circle cx="419" cy="96" r="2.2" fill="#dc2626"/>
+            </g>
+            <!-- Spinning Alloy Wheels -->
+            <g fill="#374151" stroke="#1f2937" stroke-width="1.5">
+              <circle cx="44" cy="108" r="11"/><circle cx="106" cy="108" r="11"/><circle cx="136" cy="108" r="11"/>
+              <circle cx="384" cy="108" r="11"/><circle cx="412" cy="108" r="11"/>
+            </g>
+            <g fill="#d1d5db" stroke="#9ca3af" stroke-width="1">
+              <circle cx="44" cy="108" r="6.5"/><circle cx="106" cy="108" r="6.5"/><circle cx="136" cy="108" r="6.5"/>
+              <circle cx="384" cy="108" r="6.5"/><circle cx="412" cy="108" r="6.5"/>
+            </g>
+            <g stroke="#4b5563" stroke-width="1.4">
+              <g class="wheel-spokes"><line x1="39" y1="108" x2="49" y2="108"/><line x1="44" y1="103" x2="44" y2="113"/></g>
+              <g class="wheel-spokes"><line x1="101" y1="108" x2="111" y2="108"/><line x1="106" y1="103" x2="106" y2="113"/></g>
+              <g class="wheel-spokes"><line x1="131" y1="108" x2="141" y2="108"/><line x1="136" y1="103" x2="136" y2="113"/></g>
+              <g class="wheel-spokes"><line x1="379" y1="108" x2="389" y2="108"/><line x1="384" y1="103" x2="384" y2="113"/></g>
+              <g class="wheel-spokes"><line x1="407" y1="108" x2="417" y2="108"/><line x1="412" y1="103" x2="412" y2="113"/></g>
+            </g>
+          </svg>
+          <p style="margin:0.65rem 0 0;font-size:0.84rem;color:#cbd5e1;">
+            <strong>Sleeper Tractor + 53' Dry Van:</strong> Standard OTR pairing (~43,000–45,000 lb typical example payload).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. US TIME NOW — COLOR-CODED STATE GRID -->
+    <section class="states-grid-section" aria-labelledby="us-time-heading">
+      <div class="container">
+        <h2 id="us-time-heading" class="section-heading-center">US time now</h2>
+        <div id="state-clocks-grid" class="state-cards-grid"></div>
+        <div style="text-align:center;margin-top:1.35rem;">
+          <button id="toggle-all-states" type="button" class="btn btn-secondary">Show all states</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHITE FEATURE TRIO -->
+    <section class="features-section" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="features-header">
+          <h2 id="features-heading">New! Learn Equipment, Explore US Routes, and Research Carriers</h2>
+          <p style="color:var(--text-muted);margin:0;">
+            Everything a beginner dispatcher needs to understand trucks, time zones, rates, and compliance — built with plain HTML, CSS, and JavaScript.
+          </p>
+        </div>
+
+        <div class="features-trio">
+          <div class="feature-item">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="15" height="10" rx="2"/><path d="M16 9h4l3 3v4h-7V9z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Equipment &amp; Combination Builder</h3>
+            <p>
+              Separate power units, straight trucks, semi-trailers, and accessories. Click <strong>Connect</strong> to animate fifth-wheel or gooseneck coupling and see why incompatible pairs don't work.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+            </div>
+            <h3>US States, Freight Hubs &amp; Clocks</h3>
+            <p>
+              Click any of the 50 states to check DST-aware local times via IANA zones, multi-zone state warnings, major freight hubs, and key interstate corridors.
+            </p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <h3>Carrier Quick Lookup</h3>
+            <p>
+              Search sample/demo records by USDOT, MC/MX, or company name, inspect key snapshot fields, and jump directly to the official FMCSA SAFER Company Snapshot.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LEARNING RESOURCES CARDS -->
+    <section class="resources-section" aria-labelledby="resources-heading">
+      <div class="container">
+        <h2 id="resources-heading" class="display-heading" style="margin:0 0 0.4rem;font-size:clamp(1.6rem,3vw,2.2rem);">Free Dispatch Guides &amp; Learning Resources</h2>
+        <p style="margin:0;color:var(--text-muted);max-width:720px;">
+          Interactive calculators, step-by-step dispatch lessons, equipment diagrams, and a beginner-friendly trucking glossary.
+        </p>
+
+        <div class="resources-grid">
+          <a href="./academy/index.html" class="resource-card resource-card-top" style="border-top-color:var(--tz-pacific);">
+            <div>
+              <h3>Dispatch Academy (8 Lessons)</h3>
+              <p>Learn carrier vs. broker vs. shipper, load details, documents (BOL, POD, W-9, COI), and broker call scripts with quizzes.</p>
+            </div>
+            <span class="resource-card-cta">Start learning →</span>
+          </a>
+
+          <a href="./equipment/index.html#builder" class="resource-card resource-card-top" style="border-top-color:var(--tz-mountain);">
+            <div>
+              <h3>Combination Builder</h3>
+              <p>Test 9+ real-world truck &amp; trailer combinations with animated coupling diagrams and dispatch caveats.</p>
+            </div>
+            <span class="resource-card-cta">Build a rig →</span>
+          </a>
+
+          <a href="./tools/index.html" class="resource-card resource-card-top" style="border-top-color:var(--tz-central);">
+            <div>
+              <h3>RPM, Deadhead &amp; TZ Tools</h3>
+              <p>Calculate loaded RPM, all-mile RPM, deadhead miles, trip duration estimates, and DST-aware appointment times.</p>
+            </div>
+            <span class="resource-card-cta">Open calculators →</span>
+          </a>
+
+          <a href="./glossary/index.html" class="resource-card resource-card-top" style="border-top-color:var(--tz-eastern);">
+            <div>
+              <h3>Trucking &amp; Compliance Glossary</h3>
+              <p>Plain-English definitions for USDOT, MC, RPM, TONU, FCFS, fifth wheel, kingpin, HOS, and SAFER.</p>
+            </div>
+            <span class="resource-card-cta">Browse glossary →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TWO-COLUMN FAQS -->
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <aside class="faq-index">
+          <h2 id="faq-heading">FAQs</h2>
+          <ul class="faq-index-list">
+            <li><a href="#faq-what">What is OpenTruck Atlas?</a></li>
+            <li><a href="#faq-equipment">Can every truck pull every trailer?</a></li>
+            <li><a href="#faq-tz">How do US time zones &amp; DST work here?</a></li>
+            <li><a href="#faq-arizona">What’s up with the Arizona time zone?</a></li>
+            <li><a href="#faq-safer">How does Carrier Lookup work with SAFER?</a></li>
+            <li><a href="#faq-rpm">What is the difference between Loaded RPM and All-Mile RPM?</a></li>
+            <li><a href="#faq-military">How do 24-hour / military appointment times work?</a></li>
+          </ul>
+        </aside>
+
+        <div class="faq-items">
+          <article id="faq-what" class="faq-item">
+            <div>
+              <h3>What is OpenTruck Atlas?</h3>
+              <p>OpenTruck Atlas is a free, open-source educational platform built for new truck dispatchers, students, and owner-operators. It combines visual equipment guides, an interactive US map, live time-zone clocks, calculators, and carrier research tools.</p>
+              <p>It is an educational reference only—never a substitute for official FMCSA records, legal advice, or safety certifications.</p>
+            </div>
+            <div class="faq-mini-card">
+              <strong style="color:#0e7490;">100% Free &amp; Open</strong>
+              <p style="margin:0.35rem 0 0;color:#475569;font-size:0.75rem;">Vanilla HTML, CSS &amp; JS • MIT License</p>
+            </div>
+          </article>
+
+          <article id="faq-equipment" class="faq-item">
+            <div>
+              <h3>Can every truck pull every trailer?</h3>
+              <p>No! A Class 8 tractor uses a fifth-wheel plate to lock onto a semi-trailer’s kingpin, whereas a straight box truck has an integrated cargo body and a hotshot pickup uses a bed-mounted gooseneck ball or pintle hitch.</p>
+              <p>Use the <a href="./equipment/index.html#builder" style="color:var(--accent-cyan);">Combination Builder</a> to see which pairs are compatible, conditional, or unsupported.</p>
+            </div>
+            <div class="faq-mini-card">
+              <strong>Coupling Types</strong>
+              <p style="margin:0.35rem 0 0;color:#475569;font-size:0.75rem;">Fifth-Wheel • Gooseneck • Integrated Body</p>
+            </div>
+          </article>
+
+          <article id="faq-tz" class="faq-item">
+            <div>
+              <h3>How do US time zones &amp; DST work here?</h3>
+              <p>All clocks on OpenTruck Atlas use your browser’s IANA time-zone database via <code>Intl.DateTimeFormat</code> rather than hardcoded UTC offsets. That means Daylight Saving Time transitions are handled automatically.</p>
+              <p>States split across two zones (such as Indiana, Kentucky, Tennessee, Texas, and Florida) display a clear multi-zone warning note.</p>
+            </div>
+            <div class="faq-mini-card">
+              <strong>IANA Zones</strong>
+              <p style="margin:0.35rem 0 0;color:#475569;font-size:0.75rem;">America/New_York • Chicago • Denver • Los_Angeles</p>
+            </div>
+          </article>
+
+          <article id="faq-arizona" class="faq-item">
+            <div>
+              <h3>What’s up with the Arizona time zone?</h3>
+              <p>Most of Arizona stays on Mountain Standard Time (MST) year-round and does not observe Daylight Saving Time. The Navajo Nation is the exception and does observe DST.</p>
+              <p>During summer months, Phoenix has the same local clock time as Los Angeles (PDT), so dispatchers should always double-check pickup appointments in Arizona.</p>
+            </div>
+            <div class="faq-mini-card">
+              <strong>Arizona (AZ)</strong>
+              <p style="margin:0.35rem 0 0;color:#475569;font-size:0.75rem;">MST Year-Round (except Navajo Nation)</p>
+            </div>
+          </article>
+
+          <article id="faq-safer" class="faq-item">
+            <div>
+              <h3>How does Carrier Lookup work with SAFER?</h3>
+              <p>The <a href="./carrier-lookup/index.html" style="color:var(--accent-cyan);">Carrier Quick Snapshot</a> lets you test search flows with clearly labeled simulated demo carriers and provides a direct link to the official FMCSA SAFER Company Snapshot (<code>safer.fmcsa.dot.gov</code>).</p>
+              <p>We do not scrape SAFER HTML from the browser or label daily census data as real-time.</p>
+            </div>
+            <div class="faq-mini-card">
+              <strong>Official Source</strong>
+              <p style="margin:0.35rem 0 0;color:#475569;font-size:0.75rem;">Verify on FMCSA SAFER</p>
+            </div>
+          </article>
+
+          <article id="faq-rpm" class="faq-item">
+            <div>
+              <h3>What is the difference between Loaded RPM and All-Mile RPM?</h3>
+              <p><strong>Loaded RPM</strong> divides the load rate by loaded miles only. <strong>All-Mile RPM</strong> divides the rate by <em>loaded miles + deadhead (empty) miles</em>, which gives a truer picture of revenue per mile driven.</p>
+            </div>
+            <div class="faq-mini-card">
+              <strong>RPM Formula</strong>
+              <p style="margin:0.35rem 0 0;color:#475569;font-size:0.75rem;">Rate ÷ (Loaded + Deadhead)</p>
+            </div>
+          </article>
+
+          <article id="faq-military" class="faq-item">
+            <div>
+              <h3>How do 24-hour / military appointment times work?</h3>
+              <p>Many warehouses and rate confirmations use 24-hour time (00:00 to 23:59) to avoid AM/PM confusion. For example, 08:00 is 8:00 AM, 13:00 is 1:00 PM, and 18:30 is 6:30 PM.</p>
+            </div>
+            <div class="faq-mini-card">
+              <strong>24-Hour Clock</strong>
+              <p style="margin:0.35rem 0 0;color:#475569;font-size:0.75rem;">13:00 = 1:00 PM • 18:30 = 6:30 PM</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="./assets/js/home.js"></script>
+</body>
+</html>

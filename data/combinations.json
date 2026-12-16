@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-12",
+  "curated": [
+    {
+      "id": "sleeper-dry-van",
+      "powerUnitId": "sleeper-tractor",
+      "trailerId": "dry-van-53",
+      "status": "compatible",
+      "connector": "Fifth-wheel plate locks onto the trailer's 2-inch kingpin; gladhands (air) & 7-way electrical cord connect.",
+      "useCase": "Classic long-haul OTR dry freight (retail, boxed goods, 26 standard pallets)."
+    },
+    {
+      "id": "sleeper-reefer",
+      "powerUnitId": "sleeper-tractor",
+      "trailerId": "reefer-53",
+      "status": "compatible",
+      "connector": "Fifth-wheel + kingpin lock; 7-way power + air lines; trailer nose reefer runs on its own diesel tank.",
+      "useCase": "Cross-country temperature-controlled produce, frozen food, and pharma."
+    },
+    {
+      "id": "daycab-dry-van",
+      "powerUnitId": "day-cab",
+      "trailerId": "dry-van-53",
+      "status": "compatible",
+      "connector": "Standard fifth-wheel + kingpin coupling with air brake and ABS electrical lines.",
+      "useCase": "Regional warehouse shuttles, LTL linehaul, and port/rail drayage."
+    },
+    {
+      "id": "daycab-flatbed",
+      "powerUnitId": "day-cab",
+      "trailerId": "flatbed-48-53",
+      "status": "compatible",
+      "connector": "Fifth-wheel + kingpin; driver carries headache rack or side-box securement gear.",
+      "useCase": "Regional lumber, steel, and building-supply deliveries."
+    },
+    {
+      "id": "sleeper-step-deck",
+      "powerUnitId": "sleeper-tractor",
+      "trailerId": "step-deck",
+      "status": "compatible",
+      "connector": "Fifth-wheel + kingpin; ensure tractor fifth-wheel height matches step-deck neck clearance.",
+      "useCase": "Long-haul tall machinery and industrial equipment up to ~10 ft cargo height."
+    },
+    {
+      "id": "sleeper-lowboy",
+      "powerUnitId": "sleeper-tractor",
+      "trailerId": "lowboy-rgn",
+      "status": "conditional",
+      "connector": "Fifth-wheel + kingpin; heavy-haul applications often require a 3-axle/4-axle tractor with wet-line hydraulics.",
+      "useCase": "Heavy construction machinery (excavators, dozers); check axle spacing & state permits."
+    },
+    {
+      "id": "sleeper-tanker",
+      "powerUnitId": "sleeper-tractor",
+      "trailerId": "tanker",
+      "status": "conditional",
+      "connector": "Fifth-wheel + kingpin; food-grade/chemical tankers may require tractor-mounted pump or air compressor.",
+      "useCase": "Bulk liquid/dry freight; driver must hold Tanker (N) and/or Hazmat (H/X) endorsement."
+    },
+    {
+      "id": "pickup-gooseneck",
+      "powerUnitId": "pickup-dually",
+      "trailerId": "gooseneck-40",
+      "status": "compatible",
+      "connector": "Bed-mounted 2-5/16\" gooseneck ball hitch + safety chains + breakaway switch + 7-way RV/blade plug.",
+      "useCase": "Hotshot freight: skid steers, trusses, partial flatbed loads, and urgent regional runs."
+    },
+    {
+      "id": "daycab-dolly",
+      "powerUnitId": "day-cab",
+      "trailerId": "converter-dolly",
+      "status": "conditional",
+      "connector": "Converter dolly attaches to the rear pintle hook of a lead trailer, providing a fifth-wheel for a second pup trailer.",
+      "useCase": "LTL doubles/triples; requires Doubles/Triples (T) endorsement and approved routes."
+    }
+  ],
+  "rules": {
+    "integratedBodyIds": ["straight-box-truck", "cargo-van"],
+    "fifthWheelPowerIds": ["sleeper-tractor", "day-cab"],
+    "kingpinTrailerIds": ["dry-van-53", "reefer-53", "flatbed-48-53", "step-deck", "lowboy-rgn", "tanker", "car-hauler"],
+    "gooseneckPowerIds": ["pickup-dually"],
+    "gooseneckTrailerIds": ["gooseneck-40"]
+  }
+}

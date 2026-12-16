@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources &amp; Public Data Sources — OpenTruck Atlas</title>
+  <meta name="description" content="Official FMCSA SAFER links, open trucking datasets, data freshness notes, and beginner document checklists.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#2d3846">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenTruck Atlas">
+  <meta property="og:title" content="Resources &amp; Public Data Sources — OpenTruck Atlas">
+  <meta property="og:description" content="Official FMCSA SAFER links, open trucking datasets, data freshness notes, and beginner document checklists.">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://opentruckatlas.org/resources/">
+  <meta property="og:url" content="https://opentruckatlas.org/resources/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Resources &amp; Public Data Sources \u2014 OpenTruck Atlas",
+  "url": "https://opentruckatlas.org/resources/",
+  "description": "Official FMCSA SAFER links, open trucking datasets, data freshness notes, and beginner document checklists."
+}
+  </script>
+</head>
+<body data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Resources &amp; Public Data Sources</h1>
+        <p>Official FMCSA verification portals, open transportation datasets, and data-freshness transparency notes.</p>
+      </div>
+    </section>
+
+    <section id="sources" class="section-pad">
+      <div class="container grid-2">
+        <article class="panel">
+          <span class="badge badge-ok" style="margin-bottom:0.5rem;">Official Regulator</span>
+          <h2 style="margin:0 0 0.4rem;font-size:1.25rem;">FMCSA SAFER Company Snapshot</h2>
+          <p style="color:#475569;font-size:0.92rem;">Official free ad-hoc carrier lookup by USDOT, MC/MX, or company name. Per FMCSA's FAQ, company snapshot data updates daily while inspection and crash counts update weekly.</p>
+          <a href="https://safer.fmcsa.dot.gov/companysnapshot.aspx" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:0.5rem;">Open SAFER Snapshot ↗</a>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-neutral" style="margin-bottom:0.5rem;">Open Dataset</span>
+          <h2 style="margin:0 0 0.4rem;font-size:1.25rem;">FMCSA Company Census File (DOT Data Portal)</h2>
+          <p style="color:#475569;font-size:0.92rem;">Public carrier census dataset covering entity, operation, power units, and driver counts. Updated daily from a database ~24 hours old — never labeled as real-time.</p>
+          <a href="https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark" style="margin-top:0.5rem;">View DOT Dataset ↗</a>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-neutral" style="margin-bottom:0.5rem;">Documentation</span>
+          <h2 style="margin:0 0 0.4rem;font-size:1.25rem;">SAFER FAQ &amp; Data Dissemination Program</h2>
+          <p style="color:#475569;font-size:0.92rem;">Explains FMCSA data update cadences, registration types, and public dissemination rules.</p>
+          <a href="https://safer.fmcsa.dot.gov/FAQ.aspx" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark" style="margin-top:0.5rem;">Read SAFER FAQ ↗</a>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-neutral" style="margin-bottom:0.5rem;">Time Zones</span>
+          <h2 style="margin:0 0 0.4rem;font-size:1.25rem;">IANA Time Zone Database (via Browser Intl)</h2>
+          <p style="color:#475569;font-size:0.92rem;">All clocks and appointment converters on OpenTruck Atlas use named IANA zones (such as <code>America/Chicago</code> and <code>America/Phoenix</code>) to handle Daylight Saving Time accurately.</p>
+          <a href="../tools/time-zone-converter.html" class="btn btn-outline-dark" style="margin-top:0.5rem;">Open TZ Converter</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initLayout } from '../assets/js/layout.js';
+    initLayout('resources');
+  </script>
+</body>
+</html>

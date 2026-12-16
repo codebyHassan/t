@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-12",
+  "terms": [
+    { "term": "Accessorials", "category": "Rates & Billing", "definition": "Extra services beyond linehaul transportation, such as detention, layover, lumper fees, liftgate, or tarping." },
+    { "term": "BOL (Bill of Lading)", "category": "Documents", "definition": "Legal contract and receipt of goods between the shipper and carrier detailing freight, quantity, and special instructions." },
+    { "term": "BOC-3", "category": "Compliance", "definition": "FMCSA filing designating process agents in every state where a carrier or broker operates." },
+    { "term": "COI (Certificate of Insurance)", "category": "Documents", "definition": "Summary document proving active auto liability and cargo insurance coverage." },
+    { "term": "Deadhead", "category": "Rates & Billing", "definition": "Empty miles driven by a truck without paying cargo—usually repositioning from delivery to the next pickup." },
+    { "term": "Detention", "category": "Rates & Billing", "definition": "Compensation paid to a carrier when loading or unloading exceeds the agreed free time (commonly 2 hours)." },
+    { "term": "Dry Van", "category": "Equipment", "definition": "Enclosed 53-ft semi-trailer used for non-temperature-controlled, palletized or boxed freight." },
+    { "term": "FCFS (First Come, First Served)", "category": "Operations", "definition": "Facility loading/unloading policy where trucks are served in order of arrival during operating hours." },
+    { "term": "Fifth Wheel", "category": "Equipment", "definition": "Horseshoe-shaped coupling plate on a tractor that locks onto a semi-trailer's kingpin." },
+    { "term": "Flatbed", "category": "Equipment", "definition": "Open-deck trailer without sides or roof, used for lumber, steel, machinery, and oversize loads." },
+    { "term": "HOS (Hours of Service)", "category": "Compliance", "definition": "FMCSA federal safety regulations governing maximum driving hours and mandatory rest breaks for commercial drivers." },
+    { "term": "Kingpin", "category": "Equipment", "definition": "Heavy steel pin under the nose of a semi-trailer that locks into the tractor's fifth wheel." },
+    { "term": "Linehaul", "category": "Rates & Billing", "definition": "Base transportation charge for moving freight from origin to destination, excluding fuel surcharge or accessorials." },
+    { "term": "Lumper", "category": "Operations", "definition": "Third-party warehouse worker hired to load or unload freight at a facility, often billed back to the broker with a receipt." },
+    { "term": "MC / MX Number", "category": "Compliance", "definition": "Interstate operating authority number issued by FMCSA for for-hire carriers and brokers." },
+    { "term": "POD (Proof of Delivery)", "category": "Documents", "definition": "Signed delivery receipt (often the signed BOL) confirming the consignee received the freight." },
+    { "term": "Power Unit", "category": "Equipment", "definition": "The motorized vehicle (tractor, straight truck, or pickup) that provides propulsion." },
+    { "term": "Rate Confirmation (Rate Con)", "category": "Documents", "definition": "Written agreement between broker and carrier specifying the rate, pickup/delivery details, and terms for a load." },
+    { "term": "Reefer", "category": "Equipment", "definition": "Refrigerated semi-trailer with an insulated box and cooling unit for temperature-sensitive freight." },
+    { "term": "RPM (Rate Per Mile)", "category": "Rates & Billing", "definition": "Gross rate divided by miles. Always check both loaded RPM and all-mile RPM (including deadhead)." },
+    { "term": "SAFER", "category": "Compliance", "definition": "FMCSA's Safety and Fitness Electronic Records system providing public Company Snapshot records." },
+    { "term": "Step Deck (Drop Deck)", "category": "Equipment", "definition": "Open-deck trailer with a lower main deck (~40\" height) to haul taller cargo without over-height permits." },
+    { "term": "TONU (Truck Ordered Not Used)", "category": "Rates & Billing", "definition": "Cancellation fee paid when a load is cancelled after the carrier has dispatched or arrived for pickup." },
+    { "term": "USDOT Number", "category": "Compliance", "definition": "Unique federal identifier assigned by FMCSA to companies operating commercial vehicles in interstate commerce." }
+  ]
+}
